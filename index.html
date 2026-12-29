@@ -1,18 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Medical | Ask first</title>
-<meta name="description" content="A clinic page that works like a conversation. Answer a few questions and leave with an appointment.">
-<link rel="icon" href="img/doctor.webp">
-<link rel="preload" href="fonts/head.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medical | A clinic that listens</title>
+<meta name="description" content="A clinic page with a doctor, a visit that is drawn as you scroll, and appointments to choose.">
+<link rel="icon" href="img/needle.webp">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="side"><p class="brand">Medical</p><div class="pics" id="pics"><img class="on" data-p="doctor" src="img/doctor.webp" alt="A doctor in a white coat with a stethoscope, arms folded" width="597" height="1000"><img data-p="talk" src="img/talk.webp" alt=""><img data-p="xray" src="img/xray.webp" alt=""><img data-p="needle" src="img/needle.webp" alt=""><img data-p="theatre" src="img/theatre.webp" alt=""></div><p class="by"><a href="https://github.com/Anjon771">Redesigned by Anjon</a></p></div>
-<main><h1 class="sr">Medical, a clinic you can talk to</h1><div class="talk" id="talk" aria-live="polite"></div>
-  <div class="ans" id="ans"></div></main>
-<script src="script.js"></script>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#main">Medical</a>
+  <nav aria-label="Main"><a href="#make">Your visit</a><a href="#menu">Book</a><a href="#about">Doctors</a><a href="#find">Hours</a></nav>
+  <button id="open" type="button"></button>
+</div></header>
+<main id="main">
+<section class="hero" id="hero"><div class="stage">
+<div class="sun" aria-hidden="true"></div>
+  <h1><span><i>Tell us</i></span> <span><i>where it hurts</i></span></h1>
+  <div class="prod"><img src="img/doc.webp" alt="A smiling doctor with folded arms and a stethoscope" width="717" height="1200"></div>
+  <div class="say"><p>Most visits start on time. All of them start with a question.</p><a class="btn" href="#menu">Choose a visit</a></div>
+</div></section>
+
+<section class="make" id="make"><div class="pin"><div class="wrap two">
+  <div class="show" aria-hidden="true"><svg viewBox="0 0 600 600"><rect x="70" y="40" width="460" height="530" rx="34" fill="#fff"/><rect x="220" y="14" width="160" height="56" rx="18" fill="#0c2b52"/>
+<g id="v0"><circle cx="140" cy="140" r="30" fill="#8fdcd0"/><path d="M118 164q22-34 44 0" fill="#0c2b52"/><circle cx="140" cy="132" r="11" fill="#0c2b52"/><rect id="n1" x="194" y="118" width="280" height="16" rx="8" fill="#0c2b52"/><rect id="n2" x="194" y="148" width="190" height="16" rx="8" fill="#b9cfe0"/></g>
+<rect x="110" y="200" width="380" height="140" rx="20" fill="#0c2b52"/><path id="beat" pathLength="1" d="M124 270h70l14-22 14 22h26l14 40 26-90 24 74 12-24h40l14-20 14 20h84" fill="none" stroke="#8fdcd0" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<g fill="none" stroke="#b9cfe0" stroke-width="6"><rect x="112" y="374" width="40" height="40" rx="11"/><rect x="112" y="430" width="40" height="40" rx="11"/><rect x="112" y="486" width="40" height="40" rx="11"/></g><g fill="#b9cfe0"><rect x="176" y="386" width="210" height="16" rx="8"/><rect x="176" y="442" width="260" height="16" rx="8"/><rect x="176" y="498" width="170" height="16" rx="8"/></g>
+<g fill="none" stroke="#ff6f61" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path class="tick" pathLength="1" d="m118 392 12 14 28-34"/><path class="tick" pathLength="1" d="m118 448 12 14 28-34"/><path class="tick" pathLength="1" d="m118 504 12 14 28-34"/></g>
+<g id="heart"><path d="M450 556c-70-46-92-78-92-112 0-54 66-68 92-24 26-44 92-30 92 24 0 34-22 66-92 112Z" fill="#ff6f61"/><path d="m412 462 28 30 52-60" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
+  <div><h2>Your visit</h2><ol id="steps">
+    <li><h3>Say hello</h3><p>Name, birthday, and what worries you. In that order or not.</p></li>
+    <li><h3>We listen to your heart</h3><p>And to you. The second one takes longer.</p></li>
+    <li><h3>A few small tests</h3><p>Only the ones you need. We tell you why first.</p></li>
+    <li><h3>You go home with a plan</h3><p>One page, plain words, and a number to call.</p></li>
+  </ol></div>
+</div></div></section>
+
+<section class="menu" id="menu"><div class="wrap"><h2 class="rise">Appointments</h2><div id="filter" role="group" aria-label="Filter"></div><ul id="list"></ul></div></section>
+
+<section class="about" id="about"><div class="wrap two">
+  <div><h2 class="rise">Doctors who explain</h2><p class="rise">You will hear what it is, what it is not, and what happens if you do nothing for a week.</p><p class="rise">Write your questions down before you come. We like the long lists.</p></div>
+  <div class="pic2 rise"><img src="img/xray.webp" alt="A doctor holding up an X-ray" width="800" height="800" loading="lazy"></div>
+</div></section>
+<section class="info" id="find"><div class="wrap two">
+  <div class="pic2 rise"><img src="img/talk.webp" alt="A doctor taking notes while a patient speaks" width="800" height="800" loading="lazy"></div>
+  <div><h2 class="rise">Open 8 to 8</h2><p class="rise">Every day except Sunday. This page is a demo, so in a real emergency call your local emergency number.</p><p class="rise"><a class="btn" href="#menu">Choose a visit</a></p></div>
+</div></section>
+</main>
+<footer>
+<p class="word" aria-hidden="true" style="font-size:min(23vw,370px)"><span style="--i:0">M</span><span style="--i:1">e</span><span style="--i:2">d</span><span style="--i:3">i</span><span style="--i:4">c</span><span style="--i:5">a</span><span style="--i:6">l</span></p><div class="wrap foot"><p>Drink some water today.</p>
+  <p>This is a demo website. Prices and orders are examples.<br>Redesigned by <a href="https://github.com/Anjon771">Anjon</a></p>
+</div></footer>
+<dialog id="cart" aria-labelledby="ct"><h2 id="ct">Your visits</h2><ul id="rows"></ul>
+  <p class="total"><span>Total</span><span id="sum"></span></p>
+  <div class="acts"><button class="btn" id="pay" type="button">Ask for a time</button><button id="shut" type="button">Close</button></div>
+  <p id="done" role="status"></p></dialog>
+<script src="data.js"></script>
+<script src="shop.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>

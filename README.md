@@ -1,6 +1,6 @@
 # Medical
 
-A clinic page that works like a conversation and ends with an appointment. It works on phones and computers.
+A clinic page where a visit is drawn as you scroll, with appointments to choose. It works on phones and computers.
 
 Redesigned by [Anjon](https://github.com/Anjon771).
 
@@ -10,11 +10,11 @@ Open `index.html` in a browser. There is nothing to install.
 
 ## Change it
 
-- Items, prices and text: `script.js`
+- Items, prices and text: `data.js`
 - Colours: the `:root` line in `style.css`
 
 This is a demo. Orders are not sent anywhere.
 
 ## Source
 
-Based on the responsive medical website tutorial project by [Bedimcode](https://youtu.be/VTqehZ4fk_4). The page, styles and scripts were rewritten; the images come from the original.
+Based on the original tutorial project by [Bedimcode](https://youtu.be/VTqehZ4fk_4). The page, styles and scripts were rewritten; the images come from the original.
